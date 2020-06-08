@@ -1,6 +1,8 @@
 # Classes
 
 ### Godotcord
+The Godotcord class is provided as a singleton named `Godotcord`. I recommend to use this instance and not create a new one.
+
 `init(int clientId)`
 - inits the Discord Game SDK
 
@@ -60,11 +62,7 @@
 - unix endtime of the users activity
 
 ### NetworkedMultiplayerGodotcord
-
-`ini_discord(Godocord godotcord)`
-- inits the NetworkedMultiplayerEnet with the Godotcord instance
-- call before joininig/creating lobby
-  
+ 
 `create_lobby(int size, bool public = false)`
 - create a discord lobby and joins it
 
