@@ -4,7 +4,6 @@ It is set up similar to the Enet implementation shipped with the engine.<br>
 Creating a lobby is simple:
 ```GDScript
 var peer = NetworkedMultiplayerGodotcord.new()
-peer.init_discord(your_godotcord_instance)
 peer.create_lobby(MAX_USER, PUBLIC)
 get_tree().network_peer = peer
 ```
@@ -15,7 +14,6 @@ The first one is using the lobby id and secret. They can be retrieved using the 
 Connecting to lobby with id and secret:
 ```GDScript
 var peer = NetworkedMultiplayerGodotcord.new()
-peer.init_discord(your_godotcord_instance)
 peer.join_lobby(your_lobby_id, your_lobby_secret)
 ```
 When connecting the signal `network_peer_connected` will be emitted for every player **including the local one** before the `connected_to_server` signal will be emitted.
@@ -26,7 +24,6 @@ Join lobby using activity secret:
 ```GDScript
 func _on_activity_join(secret):
   var peer = NetworkedMultiplayerGodotcord.new()
-  peer.init_discord(your_godotcord_instance)
   peer.join_lobby_activity(secret)
 ```
 
