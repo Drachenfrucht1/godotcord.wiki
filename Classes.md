@@ -7,8 +7,8 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 - inits the Discord Game SDK
 
 `run_callbacks()`
-- call alls callbacks of the Discord Game SDK
-- needs to be called every frame
+- calls all callbacks of the Discord Game SDK
+- best to call every frame (in `_process`)
 
 `set_activity(GodotcordActivity activity)`
 - sets the rich present of the current discord user
