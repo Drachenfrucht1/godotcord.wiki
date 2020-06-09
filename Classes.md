@@ -6,7 +6,7 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 `init(int clientId)`
 - inits the Discord Game SDK
 
-`callbacks()`
+`run_callbacks()`
 - call alls callbacks of the Discord Game SDK
 - needs to be called every frame
 
