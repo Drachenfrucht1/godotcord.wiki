@@ -1,0 +1,15 @@
+Discord Activities can be set using the `set_activity(GodotActivity act)` method. This will set the given Activity for the current User.
+
+```GDScript
+var act = GodotcordActivity.new();
+act.details = "Details";
+act.state = "Testing";
+Godotcord.set_activity(act);
+```
+This result is the following:
+![Example picture]()
+
+GodotcordActivity has many properties depending on their combination show different Activity designs. For more information check out the Rich Presence Visualizer in the Discord Developer Portal and [this](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements-requirements) table in the documentation.
+
+When another player tries to join the local player's lobby via their profile card the Signal `join_request(name, user_id)` is emitted.
+When a player joins a lobby via a chat invite or a personal invite is accepted the Signal `activity_join(String activity_secret)` is emitted.
