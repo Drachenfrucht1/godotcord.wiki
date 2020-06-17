@@ -6,8 +6,8 @@ act.details = "Details";
 act.state = "Testing";
 Godotcord.set_activity(act);
 ```
-This result is the following:
-![Example picture]()
+This result is the following:<br>
+![Example picture](https://cdn.discordapp.com/attachments/618818228508164127/722742670157676544/example.png)
 
 GodotcordActivity has many properties depending on their combination show different Activity designs. For more information check out the Rich Presence Visualizer in the Discord Developer Portal and [this](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements-requirements) table in the documentation.
 
