@@ -5,6 +5,7 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 
 `init(int clientId)`
 - inits the Discord Game SDK
+- returns an error when the discord client of the user is not open
 
 `run_callbacks()`
 - calls all callbacks of the Discord Game SDK
