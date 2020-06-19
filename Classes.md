@@ -11,10 +11,14 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 - best to call every frame (in `_process`)
 
 `set_activity(GodotcordActivity activity)`
-- sets the rich present of the current discord user
+- sets the rich presence of the current discord user
 
 `clear_activity()`
 - clears the users activity
+
+`get_lobbies(int limit)`
+- list up to `limit` lobbies 
+- returns lobbies using the `search_result` signal
 
 `String user_name`
 - name of the local discord user
@@ -25,9 +29,22 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 `int user_id`
 - id of the local discord user
 
-`Signal activity_join(secret)`
+`Signal activity_join(String secret)`
 - called when a user joins a chat party invite or a personal invite is accepted
-- secret is the joinMatchSecret of the other persons activity
+- secret is the joinMatchSecret of the other person's activity
+
+`Signal join_request(String name, int id)`
+- called when a user wants to join the local user's lobby.
+- name and id are both from the asking user
+
+`Signal search_result(Array result)`
+- called after a lobby search has been triggered using `get_lobbies()`
+- array contains dictionaries wit the following entries:
+  - id -> the lobby id
+  - secret -> not the activitySecret
+  - max_users -> the maximum amount of users
+  - current_users -> the number of users currently in the lobby
+  - onwer_id -> the user id of the owner (creator) of the lobby
 
 ### Godotcordactivity
 
