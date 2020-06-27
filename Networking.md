@@ -27,4 +27,4 @@ func _on_activity_join(secret):
   peer.join_lobby_activity(secret)
 ```
 
-One thing to keep in mind when using Godotcord are the different ids. There is the discord user id that is the same for one user on every client. And there is the peer id which can be accessed by `get_unique_networking_id()`. The peer id is different for every user on every client (except for the owner who has 1 everywhere). So naming player nodes after their peer id is a bad idea as those nodes won't be found on other clients. The current solution is to convert the peer id to the never-changing user id using the function `get_user_id_by_peer(peer_id)`. This way nodes are named the same on every client. (Another solution would be for me to change the implementation and get rid of all those different id types).
+One thing to keep in mind when using Godotcord are the different ids. There is the discord user id and the godotcord peer id. Those are unique per user. You can convert from one to the other using `get_user_id_by_peer(peer_id)` and `get_peer_id_by_user(user_id)`. Both methods have to be accessed from the currently active network peer using `get_tree().network_peer`
