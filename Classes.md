@@ -56,7 +56,7 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 `Signal profile_image(user_id, Array data)`
 - called after a profile picture has been requested
 - data is the image data in the RGBA_8 format
-- see [this code]() for a conversion of the data to a texture
+- see [this code](https://github.com/Drachenfrucht1/godotcord/wiki/Profile-Picture) for a conversion of the data to a texture
 
 ### GodotcordActivity
 
