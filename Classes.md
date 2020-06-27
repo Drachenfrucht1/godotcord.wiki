@@ -1,5 +1,7 @@
 # Classes
 
+Current version for commit [7b94edb](https://github.com/Drachenfrucht1/godotcord/tree/7b94edb9d02e5f6a3b4b98dd9aaaebc828cee6b1)
+
 ### Godotcord
 The Godotcord class is provided as a singleton named `Godotcord`. I recommend to use this instance and not create a new one.
 
@@ -18,8 +20,12 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 - clears the users activity
 
 `get_lobbies(int limit)`
-- list up to `limit` lobbies 
+- lists up to `limit` lobbies 
 - returns lobbies using the `search_result` signal
+
+`request_profile_picture(int user_id, int size)`
+- possible values for size are 64, 128 and 256
+- the profile picture is returned using the `profile_image` signal
 
 `String user_name`
 - name of the local discord user
@@ -47,7 +53,12 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
   - current_users -> the number of users currently in the lobby
   - onwer_id -> the user id of the owner (creator) of the lobby
 
-### Godotcordactivity
+`Signal profile_image(user_id, Array data)`
+- called after a profile picture has been requested
+- data is the image data in the RGBA_8 format
+- see [this code]() for a conversion of the data to a texture
+
+### GodotcordActivity
 
 `String state`<br>
 `String details`<br>
@@ -107,12 +118,10 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 - returns the maximum amount of players of the lobby
 
 `int get_user_id_by_peer(int peer_id)`
-- returns the *local* peer id for the given discord user id
+- returns the peer id for the given discord user id
 
 `int get_peer_id_user(int user_id)`
-- returns the discord user id for the given *local* peer id
-
-Because of the internal workings of the Discord GameSDK and 
+- returns the discord user id for the given peer id
 
 `Signal created_server()`
 - called when a lobby is created after `network_peer_connected` has been called for **every player (including the local one)**
