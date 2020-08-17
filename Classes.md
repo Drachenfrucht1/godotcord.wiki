@@ -27,6 +27,17 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 - possible values for size are 64, 128 and 256
 - the profile picture is returned using the `profile_image` signal
 
+`set_lobby_metadata(int lobby_id, String key, String value)`
+- only callable as owner/creator of the lobby
+- set a key-value pair that can be read by the other peers
+
+`String get_lobby_metadata(int lobby_id, String key)`
+- returns the value for the given key
+- returns empty string when an error occures
+
+**All properties of the local user will only return successfully after the first call of `run_callbacks`.
+Otherwise, 0 or an empty string is returned.**
+
 `String user_name`
 - name of the local discord user
 
