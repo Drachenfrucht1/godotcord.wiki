@@ -3,7 +3,7 @@ Searching Lobbies
 
 `search_lobbies(Array search_parameters, int limit)` enables you to search all lobbies with custom search parameters. `get_lobbies(int limit)` just lists all lobbies but doesn't filter them according to your criteria.
 
-The `search_parameters` array is made up of dictionaries with 4 fields each. The fields are `property`, `comparison`, `cast`, and `value`.<br>## 
+The `search_parameters` array is made up of dictionaries with 4 fields each. The fields are `property`, `comparison`, `cast`, and `value`.<br>
 
 ### property:
 The property that should be compared. Built-in ones are `owner_id`, `capacity`, and `slots`. Custom metadata can be selected by writing `metadata.custom_data`.
