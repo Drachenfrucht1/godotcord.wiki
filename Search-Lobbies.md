@@ -1,7 +1,7 @@
 Searching Lobbies
 =================
 
-`search_lobbies(Array search_parameters, int limit)` enables you to search all lobbies with custom search parameters. `get_lobbies(int limit)` just lists all lobbies but doesn't filter them according to your criteria.
+`search_lobbies(Array search_parameters, int limit)` enables you to search all lobbies with custom search parameters. `get_lobbies(int limit)` just lists all lobbies but doesn't filter them according to your criteria. The results will, too, be accessible via the `search_result(Array result)` signal.
 
 The `search_parameters` array is made up of dictionaries with 4 fields each. The fields are `property`, `comparison`, `cast`, and `value`.<br>
 
@@ -20,3 +20,25 @@ The value to filter against. Has to be a string, but is casted by Discord accord
 A special filter is the property `distance`. Only value is required for this property. It can be one of `LOCAL`, `DEFAULT`, `EXTENDED`, `GLOBAL`.
 
 For more info about lobby searching see the [Discord docs](https://discord.com/developers/docs/game-sdk/lobbies#lobbysearchqueryfilter) on this topic.
+
+Example:
+--------
+A lobby search could look like this.
+```gdscript
+func search_lobby():
+    #filter by custom metadata elo
+    var elo = {};
+    elo["property"] = "metadata.elo";
+    elo["comparison"] = Godotcord.GREATER_THAN_OR_EQUAL;
+    elo["cast"] = Godotcord.INT;
+    elo["value"] = "10"; #has to be string
+
+    #filter by location
+    var distance = {};
+    distance["property"] = "distance";
+    distance["value"] = Godotcord.GLOBAL;
+
+    var params = [elo, distance];
+
+   Godotcord.search_lobbies(params, 10);
+```
