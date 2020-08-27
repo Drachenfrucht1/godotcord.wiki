@@ -1,6 +1,6 @@
 # Classes
 
-Current version for commit [50b77a1](https://github.com/Drachenfrucht1/godotcord/tree/50b77a141ea74c76cc9002b4037db4206b260d7e)
+Current version for commit [0020dd0](https://github.com/Drachenfrucht1/godotcord/tree/0020dd0d852e4ab643e044e054a6b4f5ebb13f5e)
 
 ### Godotcord
 The Godotcord class is provided as a singleton named `Godotcord`. I recommend to use this instance and not create a new one.
@@ -26,6 +26,9 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 `get_lobbies(int limit)`
 - lists up to `limit` lobbies 
 - returns lobbies using the `search_result` signal
+
+`search_lobbies(Array search_parameters, int limit)`
+- for an explanation see [here](https://github.com/Drachenfrucht1/godotcord/wiki/Search-Lobbies)
 
 `request_profile_picture(int user_id, int size)`
 - possible values for size are 64, 128 and 256
