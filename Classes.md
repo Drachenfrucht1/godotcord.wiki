@@ -43,13 +43,14 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 - returns an empty string when an error occurs
 
 `Array filter_relationships(Object o, String function_name)`
-- filters the user's relationships using the `callback function_name` of Object `o`
-- the callback should return if `true` if the relationship should be included in the list and false if not
-- the returned array contains all matching relationships
+- filters the user's relationships using the callback `function_name` of Object `o`
+- the callback should have a GodotcordRelationship as a parameter
+- the callback should return `true` if the relationship should be included in the list and false if not
+- the returned array contains all matching relationships as dictionaries
 
 `Array get_relationshis()`
 - should only be called after the relationships have been filtered (see above)
-- returns all filtered relationships
+- returns all filtered relationships as dictionaries
 
 **All properties of the local user will only return successfully after the first call of `run_callbacks`.
 Otherwise, 0 or an empty string is returned.**
@@ -87,6 +88,7 @@ Otherwise, 0 or an empty string is returned.**
 
 `Signal relationship_update(Dictionary relationship)`
 - emitted when a filtered relationship changes
+- relationship is a [`GodotcordRelationship`](https://github.com/Drachenfrucht1/godotcord/wiki/Classes#godotcordrelationship) as dictionary
 
 ### GodotcordActivity
 
@@ -157,3 +159,17 @@ Otherwise, 0 or an empty string is returned.**
 - called when a lobby is created after `network_peer_connected` has been called for **every player (including the local one)**
 
 The server_connected signal is, too, fired after `network_peer_connected` has been called for **every player (including the local one)**
+
+### GodotcordRelationship
+
+`RelationshipType type`
+- see [discord docs(https://discord.com/developers/docs/game-sdk/relationships#data-models-relationshiptype-enum)
+- possible values are constants of `GodotcordRelationship`
+
+`int user_id`
+
+
+`Dictionary Presence`
+- status: see [discord docs](https://discord.com/developers/docs/game-sdk/relationships#data-models-status-enum)
+- possible values are constants of `GodotcordRelationship`
+- activity: `GodotcordActivity` as dictionary
