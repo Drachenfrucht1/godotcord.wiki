@@ -1,6 +1,6 @@
 # Classes
 
-Current version for commit [0020dd0](https://github.com/Drachenfrucht1/godotcord/tree/0020dd0d852e4ab643e044e054a6b4f5ebb13f5e)
+Current version for commit [56e60f9](https://github.com/Drachenfrucht1/godotcord/tree/56e60f90cdb60fb0a7c94b1ef61eb38f2df4c9ef)
 
 ### Godotcord
 The Godotcord class is provided as a singleton named `Godotcord`. I recommend to use this instance and not create a new one.
@@ -40,7 +40,16 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 
 `String get_lobby_metadata(int lobby_id, String key)`
 - returns the value for the given key
-- returns empty string when an error occures
+- returns an empty string when an error occurs
+
+`Array filter_relationships(Object o, String function_name)`
+- filters the user's relationships using the `callback function_name` of Object `o`
+- the callback should return if `true` if the relationship should be included in the list and false if not
+- the returned array contains all matching relationships
+
+`Array get_relationshis()`
+- should only be called after the relationships have been filtered (see above)
+- returns all filtered relationships
 
 **All properties of the local user will only return successfully after the first call of `run_callbacks`.
 Otherwise, 0 or an empty string is returned.**
@@ -75,6 +84,9 @@ Otherwise, 0 or an empty string is returned.**
 - called after a profile picture has been requested
 - data is the image data in the RGBA_8 format
 - see [this code](https://github.com/Drachenfrucht1/godotcord/wiki/Profile-Picture) for a conversion of the data to a texture
+
+`Signal relationship_update(Dictionary relationship)`
+- emitted when a filtered relationship changes
 
 ### GodotcordActivity
 
