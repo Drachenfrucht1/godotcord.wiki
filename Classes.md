@@ -17,41 +17,6 @@ The Godotcord class is provided as a singleton named `Godotcord`. I recommend to
 - calls all callbacks of the Discord Game SDK
 - best to call every frame (in `_process`)
 
-`set_activity(GodotcordActivity activity)`
-- sets the rich presence of the current discord user
-
-`clear_activity()`
-- clears the users activity
-
-`get_lobbies(int limit)`
-- lists up to `limit` lobbies 
-- returns lobbies using the `search_result` signal
-
-`search_lobbies(Array search_parameters, int limit)`
-- for an explanation see [here](https://github.com/Drachenfrucht1/godotcord/wiki/Search-Lobbies)
-
-`request_profile_picture(int user_id, int size)`
-- possible values for size are 64, 128 and 256
-- the profile picture is returned using the `profile_image` signal
-
-`set_lobby_metadata(int lobby_id, String key, String value)`
-- only callable as owner/creator of the lobby
-- set a key-value pair that can be read by the other peers
-
-`String get_lobby_metadata(int lobby_id, String key)`
-- returns the value for the given key
-- returns an empty string when an error occurs
-
-`Array filter_relationships(Object o, String function_name)`
-- filters the user's relationships using the callback `function_name` of Object `o`
-- the callback should have a GodotcordRelationship as a parameter
-- the callback should return `true` if the relationship should be included in the list and false if not
-- the returned array contains all matching relationships as dictionaries
-
-`Array get_relationshis()`
-- should only be called after the relationships have been filtered (see above)
-- returns all filtered relationships as dictionaries
-
 **All properties of the local user will only return successfully after the first call of `run_callbacks`.
 Otherwise, 0 or an empty string is returned.**
 
@@ -64,31 +29,73 @@ Otherwise, 0 or an empty string is returned.**
 `int user_id`
 - id of the local discord user
 
+### GodotcordActivityManager
+This class handles everything around Rich Presence and game inites
+
+`set_activity(GodotcordActivity activity)`
+- sets the rich presence of the current discord user
+
+`clear_activity()`
+- clears the users activity
+
+`send_request_reply(int user_id, RequestReply request_reply)`
+- used to answer a join request
+- possible values for `request_reply` are `YES`, `NO` and `IGNORE`
+
+`send_invite(int user_id, ActionType action_type, String message)`
+- invites someone to your lobby
+- possible values for `action_type` are `JOIN` and `SPECTATE`
+
+`accept_invite(int user_id)` 
+- accepts a game invite by another user
+
 `Signal activity_join(String secret)`
 - called when a user joins a chat party invite or a personal invite is accepted
 - secret is the joinMatchSecret of the other person's activity
 
-`Signal join_request(String name, int id)`
+`Signal activity_spectate(String secret)`
+- called when a personal spectate invite is accepted
+- secret is the spectateMatchSecret of the other person's activity
+
+`Signal activity_invite(ActionType action_type, String user_name, int user_id, Dictionary activity)`
+- emitted when the local user receives an invite from someone
+
+`Signal activity_join_request(String name, int id)`
 - called when a user wants to join the local user's lobby.
 - name and id are both from the asking user
 
-`Signal search_result(Array result)`
-- called after a lobby search has been triggered using `get_lobbies()`
-- array contains dictionaries wit the following entries:
-  - id -> the lobby id
-  - secret -> not the activitySecret
-  - max_users -> the maximum amount of users
-  - current_users -> the number of users currently in the lobby
-  - onwer_id -> the user id of the owner (creator) of the lobby
+### GodotcordImageManager
 
-`Signal profile_image(user_id, Array data)`
-- called after a profile picture has been requested
-- data is the image data in the RGBA_8 format
-- see [this code](https://github.com/Drachenfrucht1/godotcord/wiki/Profile-Picture) for a conversion of the data to a texture
+`get_profile_picture(int user_id, int size, Object object, String funcname)`
+- requests the profile picture of the user `user_id` in the size `size`
+- the user_id and the image data are returned to the callback function `funcname`
+- read [here](https://github.com/Drachenfrucht1/godotcord/wiki/Profile-Picture) to learn how to convert the image data into a texture
 
-`Signal relationship_update(Dictionary relationship)`
-- emitted when a filtered relationship changes
-- relationship is a [`GodotcordRelationship`](https://github.com/Drachenfrucht1/godotcord/wiki/Classes#godotcordrelationship) as dictionary
+### GodotcordLobbyManager
+this class is used to search for lobbies and manage them
+
+`search_lobbies(Array search_parameters, int limit)`
+- for an explanation see [here](https://github.com/Drachenfrucht1/godotcord/wiki/Search-Lobbies)
+
+`set_lobby_metadata(int lobby_id, String key, String value)`
+- only callable as owner/creator of the lobby
+- set a key-value pair that can be read by the other peers
+
+`String get_lobby_metadata(int lobby_id, String key)`
+- returns the value for the given key
+- returns an empty string when an error occurs
+
+### GodotcordRelationshipManager
+
+`Array filter_relationships(Object o, String function_name)`
+- filters the user's relationships using the callback `function_name` of Object `o`
+- the callback should have a GodotcordRelationship as a parameter
+- the callback should return `true` if the relationship should be included in the list and false if not
+- the returned array contains all matching relationships as dictionaries
+
+`Array get_relationshis()`
+- should only be called after the relationships have been filtered (see above)
+- returns all filtered relationships as dictionaries
 
 ### GodotcordActivity
 
