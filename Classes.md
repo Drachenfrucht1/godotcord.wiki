@@ -1,6 +1,6 @@
 # Classes
 
-Current version for commit [56e60f9](https://github.com/Drachenfrucht1/godotcord/tree/56e60f90cdb60fb0a7c94b1ef61eb38f2df4c9ef)
+Current version for commit [751acbd](https://github.com/Drachenfrucht1/godotcord/tree/751acbdcd06d3f9729f812ff7e980bb5be351a7c)
 
 ### Godotcord
 The Godotcord class is provided as a singleton named `Godotcord`. I recommend to use this instance and not create a new one.
