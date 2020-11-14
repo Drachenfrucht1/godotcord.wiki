@@ -170,7 +170,7 @@ The server_connected signal is, too, fired after `network_peer_connected` has be
 ### GodotcordRelationship
 
 `RelationshipType type`
-- see [discord docs(https://discord.com/developers/docs/game-sdk/relationships#data-models-relationshiptype-enum)
+- see [discord docs](https://discord.com/developers/docs/game-sdk/relationships#data-models-relationshiptype-enum)
 - possible values are constants of `GodotcordRelationship`
 
 `int user_id`
