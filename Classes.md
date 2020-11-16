@@ -120,6 +120,10 @@ this class is used to search for lobbies and manage them
 - Dictionaries include the fields `id`, `sku_id` and `type`
 
 `bool has_local_user_entitlement(int sku_id)`
+- returns whether the local user is entitled for the `sku_id`
+
+`start_purchase(int sku_id)`
+- opens the overlay or discord client and enabled the user to buy the sku
 
 
 ### GodotcordActivity
