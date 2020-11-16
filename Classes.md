@@ -97,6 +97,31 @@ this class is used to search for lobbies and manage them
 - should only be called after the relationships have been filtered (see above)
 - returns all filtered relationships as dictionaries
 
+### GodotcordStoreManager
+- fetches all skus and entitlements at startup
+- refetches entitlements on update
+
+`fetch_skus(Object o, String function_name)`
+- refetches skus and returns them as array to callback function `function_name`
+- skus are returned as Dictionaries. See `get_skus` for structure of Dictionaries
+
+`Array get_skus()`
+- returns the skus as array of Dictionaries
+- Dictionaries include the fields `id`, `name`, `type`, `price`
+- `price` is a Dictionary with the fields `amount` and `currrency`
+
+
+`fetch_entitlements(Object o, String function_name)`
+- refetches entitlements and returns them as array to callback function `function_name`
+- entitlements are returned as Dictionaries. See `get_entitlements` for structure of Dictionaries
+
+`Array get_entitlements()`
+- returns the entitlements as array of Dictionaries
+- Dictionaries include the fields `id`, `sku_id` and `type`
+
+`bool has_local_user_entitlement(int sku_id)`
+
+
 ### GodotcordActivity
 
 `String state`<br>
