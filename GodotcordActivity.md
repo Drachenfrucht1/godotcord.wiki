@@ -1,36 +1,40 @@
 # GodotcordActivity
 
-## GDScript methods/properties
+Data class for the discord game activity
+### Description
 
-`String state`<br>
-`String details`<br>
-`String largeImage`<br>
-`String largeText`
-- tooltip for the large image
+Data class for the discord game activity.
 
-`String smallImage`<br>
-`String smallText`
-- tooltip for the small image
+| | |
+----|----
+string|[state](#state)|
+string|[details](#details)|
+string|[large_image](#large_image)|
+string|[large_text](#large_text)|
+string|[small_image](#small_image)|
+string|[small_text](#small_text)|
+string|[party_id](#party_id)|
+int|[party_max](#party_max)|-1
+int|[party_current](#party_current)|-1
+string|[match_secret](#match_secret)|
+string|[join_secret](#join_secret)|
+string|[spectate_secret](#spectate_secret)|
+int|[start](#start)|0
+int|[end](#end)|0
+int|[application_id](#application_id)|0
 
-`String partyID`
-- the id of the lobby the user is in
+### Enumerations
 
-`int partyMax`
-- the max size of the party the user is in
+enum **ActivityRequestReply**
 
-`int partyCurrent`
-- the current size of the party the user is in
+* **NO**=**0** --- Reject the request
+* **YES**=**1** --- Accept the request
+* **IGNORE**=**2** --- Ignore the request
 
-`String matchSecret`<br>
-`String joinSecret`
-- secret used for chat invitations and ask to join
-  
-`String spectateSecret`<br>
-`int start`
-- unix starttime of the users activity
+----
+enum **ActivityActionType**
 
-`int end`
-- unix endtime of the users activity
+* **JOIN**=**1** --- Marks a join request
+* **SPECTATE**=**2** --- Marks a spectate request
 
-## Usage
-This class is used together with the GodotcordActivtyManager to update the user's Game Activity.
+----

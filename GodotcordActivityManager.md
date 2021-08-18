@@ -1,54 +1,77 @@
 # GodotcordActivityManager
-The GodotcordActivityManager class is provided as a singleton named `GodotcordActivityManager`. I recommend to use this instance and not create a new one.
 
-## GDScript methods/properties
+A wrapper of the Discord Game SDK Activity Manager.
+### Description
 
-`set_activity(GodotcordActivity activity)`
-- sets the rich presence of the current discord user
+A wrapper of the Discord Game SDK Activity Manager. This class is used to manage the rich presence of the user and to receive and send game invites via Discord.
+        It is provided as a singleton named GodotcordActivityManger
 
-`clear_activity()`
-- clears the users activity
+| | |
+----|----
+void|[set_activity](#set_activity)(activity : GodotcordActivity)
+void|[clear_activity](#clear_activity)()
+void|[register_steam](#register_steam)(steam_id : int)
+void|[register_command](#register_command)(command : string)
+void|[send_request_reply](#send_request_reply)(user_id : int, reply : GodotcordActivity.ActivityRequestReply)
+void|[send_invite](#send_invite)(user_id : int, type : GodotcordActivity.ActivityActionType, message : string)
+void|[accept_invite](#accept_invite)(user_id : int)
 
-`send_request_reply(int user_id, RequestReply request_reply)`
-- used to answer a join request
-- possible values for `request_reply` are `YES`, `NO` and `IGNORE`
+### Signals
 
-`send_invite(int user_id, ActionType action_type, String message)`
-- invites someone to your lobby
-- possible values for `action_type` are `JOIN` and `SPECTATE`
+* activity_join_request(name : string, user_id : int)
 
-`accept_invite(int user_id)` 
-- accepts a game invite by another user
+Emitted when a join request has been send by the user with the name `name` and user id `user_id`
 
-`Signal activity_join(String secret)`
-- called when a user joins a chat party invite or a personal invite is accepted
-- secret is the joinMatchSecret of the other person's activity
+----
+* activity_invite(type : GodotcordActivity.ActivityActionType, name : string, user_id : int, activity : Dictionary)
 
-`Signal activity_spectate(String secret)`
-- called when a personal spectate invite is accepted
-- secret is the spectateMatchSecret of the other person's activity
+Emitted when a join/spectate request is received.
 
-`Signal activity_invite(ActionType action_type, String user_name, int user_id, Dictionary activity)`
-- emitted when the local user receives an invite from someone
+----
+* acvitiy_join(activity_secret : string)
 
-`Signal activity_join_request(String name, int id)`
-- called when a user wants to join the local user's lobby.
-- name and id are both from the asking user
+Emitted when a chat invite has been pressed or a join request has been accepted.
 
-## Usage
-This class is used to set the Game Activity of the user. This is done with the `set_activity(GodotActivity act)` method.
+----
+* activity_spectate(activity_secret : string)
 
-```GDScript
-var act = GodotcordActivity.new();
-act.details = "Details";
-act.state = "Testing";
-GodotcordActivityManager.set_activity(act);
-```
-This result is the following:<br>
-![Example picture](https://cdn.discordapp.com/attachments/618818228508164127/722742670157676544/example.png)
+Emmitted when a spectate request has been accepted.
 
-GodotcordActivity has many properties depending on their combination show different Activity designs. For more information check out the Rich Presence Visualizer in the Discord Developer Portal and [this](https://discord.com/developers/docs/game-sdk/activities#activity-action-field-requirements-requirements) table in the documentation.
+----
+### Method Descriptions
 
-When another player tries to join the local player's lobby via their profile card the Signal `activity_join_request(name, user_id)` is emitted.
-When a player joins a lobby via a chat invite or a personal invite is accepted the Signal `activity_join(String activity_secret)` is emitted.
-A join_request can be answered using the `send_request_reply(id, request_reply)` method.
+* <a name="set_activity"></a> void set_activity(activity : GodotcordActivity)
+
+Set the game activity to the provided activity.
+
+----
+* <a name="clear_activity"></a> void clear_activity()
+
+Removes the current game activity.
+
+----
+* <a name="register_steam"></a> void register_steam(steam_id : int)
+
+Register the steam id of the game. Used by Discord to launch the game when pressing on an invite.
+
+----
+* <a name="register_command"></a> void register_command(command : string)
+
+Register a command that launches the game. Used by Discord to launch the game when pressing on an invite.
+
+----
+* <a name="send_request_reply"></a> void send_request_reply(user_id : int, reply : GodotcordActivity.ActivityRequestReply)
+
+Answers the request received by `user_id` with the provided reply.
+
+----
+* <a name="send_invite"></a> void send_invite(user_id : int, type : GodotcordActivity.ActivityActionType, message : string)
+
+Sends an invite of type `type` to `user_id` with the message `message`
+
+----
+* <a name="accept_invite"></a> void accept_invite(user_id : int)
+
+Accepts the invite received by `user_id`
+
+----

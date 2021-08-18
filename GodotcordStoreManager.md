@@ -1,33 +1,48 @@
 # GodotcordStoreManager
-The GodotcordStoreManager class is provided as a singleton named `GodotcordStoreManager`. I recommend to use this instance and not create a new one.
 
-## GDScript methods/properties
+A wrapper of the Discord Game SDK Store Manager.
+### Description
 
-`fetch_skus(Object o, String function_name)`
-- refetches skus and returns them as array to callback function `function_name`
-- skus are returned as Dictionaries. See `get_skus` for structure of Dictionaries
+A wrapper of the Discord Game SDK Store Manager.
 
-`Array get_skus()`
-- returns the skus as array of Dictionaries
-- Dictionaries include the fields `id`, `name`, `type`, `price`
-- `price` is a Dictionary with the fields `amount` and `currrency`
+| | |
+----|----
+void|[fetch_skus](#fetch_skus)()
+Array|[get_skus](#get_skus)()
+void|[fetch_entitlements](#fetch_entitlements)()
+Array|[fetch_entitlements](#fetch_entitlements)()
+bool|[fetch_entitlements](#fetch_entitlements)(sku_id : int)
+void|[start_purchase](#start_purchase)(sku_id : int)
 
-`fetch_entitlements(Object o, String function_name)`
-- refetches entitlements and returns them as array to callback function `function_name`
-- entitlements are returned as Dictionaries. See `get_entitlements` for structure of Dictionaries
+### Method Descriptions
 
-`Array get_entitlements()`
-- returns the entitlements as array of Dictionaries
-- Dictionaries include the fields `id`, `sku_id` and `type`
+* <a name="fetch_skus"></a> void fetch_skus()
 
-`bool has_local_user_entitlement(int sku_id)`
-- returns whether the local user is entitled for the `sku_id`
 
-`start_purchase(int sku_id)`
-- opens the overlay or discord client and enables the user to buy the sku
 
-## Usage
+----
+* <a name="get_skus"></a> Array get_skus()
 
-This manager can be used to check if the user hsa purchased DLC content.
 
-You can also use it to create an ingame-store.
+
+----
+* <a name="fetch_entitlements"></a> void fetch_entitlements()
+
+Refetches the entitlements of the local user
+
+----
+* <a name="fetch_entitlements"></a> Array fetch_entitlements()
+
+Returns the entitlements of the local user.
+
+----
+* <a name="fetch_entitlements"></a> bool fetch_entitlements(sku_id : int)
+
+Returns whether the local user has an entitlement for the sku `sku_id`.
+
+----
+* <a name="start_purchase"></a> void start_purchase(sku_id : int)
+
+Opens the discord client and starts a purchase dialog for the sku `sku_id`.
+
+----
